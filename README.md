@@ -21,7 +21,7 @@ This dataset has transactions and account ownership but **no customer metadata**
 
 The project was built in **Hex**, a notebook tool where SQL and Python cells run side by side against BigQuery. When Hex exports a project as `.ipynb`, it turns every SQL cell into commented-out Python and **leaves out the query results**. So in `analysis/AML_EDA_1.ipynb` you can read every query, but you won't see the tables they returned. The Python cells keep their outputs.
 
-**To see the code together with every result, open the [Hex project](https://app.hex.tech/01a26613-84b5-7109-8a4c-ce624a9ea096/hex/035Cz2jYWV5SzBJSaPiyGM)target="_blank".** The written findings under each section of the notebook quote the key numbers, so the GitHub copy can still be read on its own.
+**To see the code together with every result, open the [Hex project](https://app.hex.tech/01a26613-84b5-7109-8a4c-ce624a9ea096/hex/035Cz2jYWV5SzBJSaPiyGM).** The written findings under each section of the notebook quote the key numbers, so the GitHub copy can still be read on its own.
 
 The first few cells of the export (`hex_timezone`, `hex_project_id` and similar) are added by Hex and aren't part of the analysis. Where a Python cell reads `dataframe_34`, that is the result of the SQL cell directly above it in Hex.
 
