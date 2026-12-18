@@ -15,13 +15,13 @@ This dataset has transactions and account ownership but **no customer metadata**
 | | |
 |---|---|
 | **Live app** | [AML Alert Review](https://app.hex.tech/01a26613-84b5-7109-8a4c-ce624a9ea096/app/AML-Alert-Review-035FQEnGbKNz7ZrhxcX8dL/latest): dashboard plus a page to investigate any of the 4,456 alerts |
-| **Full analysis with results** | [Hex project: code and outputs](https://app.hex.tech/01a26613-84b5-7109-8a4c-ce624a9ea096/hex/035Cz2jYWV5SzBJSaPiyGM) |
+| **Full analysis with results** | [Hex project: code and outputs](https://app.hex.tech/01a26613-84b5-7109-8a4c-ce624a9ea096/hex/035Cz2jYWV5SzBJSaPiyGM), which requires access to the author's Hex workspace |
 
 ### Why the notebook here shows no SQL results
 
 The project was built in **Hex**, a notebook tool where SQL and Python cells run side by side against BigQuery. When Hex exports a project as `.ipynb`, it turns every SQL cell into commented-out Python and **leaves out the query results**. So in `analysis/AML_EDA_1.ipynb` you can read every query, but you won't see the tables they returned. The Python cells keep their outputs.
 
-**To see the code together with every result, open the [Hex project](https://app.hex.tech/01a26613-84b5-7109-8a4c-ce624a9ea096/hex/035Cz2jYWV5SzBJSaPiyGM).** The written findings under each section of the notebook quote the key numbers, so the GitHub copy can still be read on its own.
+**To see the code together with every result, open the [Hex project](https://app.hex.tech/01a26613-84b5-7109-8a4c-ce624a9ea096/hex/035Cz2jYWV5SzBJSaPiyGM)** (requires workspace access). The written findings under each section of the notebook quote the key numbers, so the GitHub copy can still be read on its own.
 
 The first few cells of the export (`hex_timezone`, `hex_project_id` and similar) are added by Hex and aren't part of the analysis. Where a Python cell reads `dataframe_34`, that is the result of the SQL cell directly above it in Hex.
 
@@ -102,25 +102,6 @@ Every data file in this repository was produced by the project itself: either do
 - **BigQuery (SQL):** data storage, cleaning, rolling-window features, screening rules
 - **Python (pandas, scikit-learn 1.9.1, matplotlib):** logistic regression baseline, gradient boosting model, evaluation
 - **Hex:** notebook environment and the published app
-
-## Run it yourself
-
-**The app** needs only this repository:
-
-```bash
-pip install pandas matplotlib jupyter
-jupyter notebook app/AML_Alert_App.ipynb
-```
-
-Change `alert_rank` to look at a different alert.
-
-**The full pipeline** needs a Google Cloud project with BigQuery:
-
-1. Download the HI-Small files from [Kaggle](https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml) into `Data/Raw/`.
-2. Run `python scripts/convert_to_parquet.py`.
-3. Load the Parquet files into a BigQuery dataset called `aml`, as `transactions`, `accounts` and `patterns`.
-4. Run the SQL in `sql/` in the BigQuery console to build `aml.base` and `aml.features`.
-5. Import `analysis/AML_EDA_1.ipynb` into Hex, connect it to BigQuery and run it top to bottom.
 
 ---
 
